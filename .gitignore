@@ -1,0 +1,30 @@
+# 环境与密钥
+.env
+*.env
+!.env.example
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 本地向量库产物
+*.faiss
+*.index
+data/index/
+
+# IDE / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

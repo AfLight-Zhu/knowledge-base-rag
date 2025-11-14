@@ -1,0 +1,40 @@
+[project]
+name = "knowledge-base-rag"
+version = "0.3.0"
+description = "企业知识库 RAG 问答系统：语义切分 + 物料词典 + 检索重排序 + 引用溯源"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Zhu Guanghui", email = "guanghui.zhu@example.com" }]
+dependencies = [
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+    "mypy>=1.8",
+]
+faiss = ["faiss-cpu>=1.8", "numpy>=1.24"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
