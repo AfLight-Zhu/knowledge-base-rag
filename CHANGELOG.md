@@ -2,6 +2,11 @@
 
 本项目的所有重要变更记录于此。格式参考 Keep a Changelog。
 
+## [0.3.1] - 2026-12-17
+
+### Changed
+- `.env.example` 与 README 补充 DeepSeek 接入示例（OpenAI 兼容网关；向量化保持本地，DeepSeek 无 embeddings 接口）。
+
 ## [0.3.0] - 2026-01-18
 
 ### Added

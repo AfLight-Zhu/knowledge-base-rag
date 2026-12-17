@@ -24,7 +24,7 @@
 ## 🚀 快速开始
 
 ```bash
-cd projects/knowledge-base-rag
+cd knowledge-base-rag
 python -m pip install -r requirements.txt   # 均为常见库，无需 API Key
 
 python examples/basic_rag.py                # 建库 -> 问答 -> 引用溯源
@@ -32,6 +32,13 @@ python examples/compare_chunking.py         # 固定长度 vs 语义切分对比
 python scripts/eval_retrieval.py            # 演示版检索评测
 
 python -m pytest -q                         # 预期：35 passed
+
+# 可选：切换真实 LLM 生成（DeepSeek，OpenAI 兼容网关，无需改代码）
+export KBRAG_MODE=production KBRAG_LLM_PROVIDER=openai \
+  KBRAG_LLM_BASE_URL=https://api.deepseek.com KBRAG_LLM_MODEL=deepseek-chat \
+  KBRAG_LLM_API_KEY=sk-你的密钥
+python examples/basic_rag.py                # 答案由 DeepSeek 基于检索证据生成并带 [n] 引用
+# 注：DeepSeek 暂无 embeddings 接口，KBRAG_EMBEDDING_PROVIDER 保持默认 local
 ```
 
 完整步骤见 [docs/QUICKSTART.md](docs/QUICKSTART.md)。
